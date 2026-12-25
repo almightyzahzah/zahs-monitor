@@ -1,0 +1,45 @@
+// Zah's Entertainment Monitor - Media on a Prim launcher
+// Replace the URL below with your published HTTPS menu URL.
+// Set FACE to the face of your flat prim that should display the browser.
+integer FACE = 0;
+string MENU_URL = "https://YOUR-USERNAME.github.io/zahs-monitor/";
+
+startMonitor()
+{
+    llSetPrimMediaParams(FACE, [
+        PRIM_MEDIA_HOME_URL, MENU_URL,
+        PRIM_MEDIA_CURRENT_URL, MENU_URL,
+        PRIM_MEDIA_AUTO_PLAY, TRUE,
+        PRIM_MEDIA_AUTO_SCALE, TRUE,
+        PRIM_MEDIA_WIDTH_PIXELS, 1024,
+        PRIM_MEDIA_HEIGHT_PIXELS, 1024,
+        PRIM_MEDIA_PERMS_CONTROL, PRIM_MEDIA_PERM_ANYONE,
+        PRIM_MEDIA_PERMS_INTERACT, PRIM_MEDIA_PERM_ANYONE
+    ]);
+}
+
+default
+{
+    state_entry()
+    {
+        startMonitor();
+    }
+
+    on_rez(integer start_param)
+    {
+        llResetScript();
+    }
+
+    changed(integer change)
+    {
+        if (change & CHANGED_OWNER)
+            llResetScript();
+    }
+
+    touch_start(integer total_number)
+    {
+        // Touching the prim reloads the menu. Website buttons are handled
+        // by the HTML page itself, not by LSL touch coordinates.
+        startMonitor();
+    }
+}
